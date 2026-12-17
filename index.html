@@ -4186,12 +4186,14 @@
     let bgCanvasAnimFrame = null;
     let bgFilterDirty = true;
     let lastCachedBgFilterSig = '';
+    let forceRedrawBgFrameFn = null;
 
     function stopBgCanvasEngine() {
       if (bgCanvasAnimFrame) {
         cancelAnimationFrame(bgCanvasAnimFrame);
         bgCanvasAnimFrame = null;
       }
+      forceRedrawBgFrameFn = null;
     }
 
     async function applyStageBackground(forceRecompute = false) {
@@ -4208,13 +4210,13 @@
       if (bg.mediaType === 'url' && bg.mediaUrl) {
         mediaSrc = bg.mediaUrl;
         isVideo = /\.(mp4|webm)(\?.*)?$/i.test(mediaSrc);
-        isAnimatedGif = /\.gif(\?.*)?$/i.test(mediaSrc) || mediaSrc.startsWith('data:image/gif');
+        isAnimatedGif = /\.gif/i.test(mediaSrc) || mediaSrc.startsWith('data:image/gif');
       } else if (bg.mediaType === 'indexeddb') {
         const stored = await getMediaAsset('stage_bg_media');
         if (stored && stored.dataUrl) {
           mediaSrc = stored.dataUrl;
           isVideo = (stored.mimeType || '').startsWith('video/');
-          isAnimatedGif = (stored.mimeType || '') === 'image/gif';
+          isAnimatedGif = (stored.mimeType || '') === 'image/gif' || /\.gif/i.test(mediaSrc) || mediaSrc.startsWith('data:image/gif');
         }
       }
 
@@ -4235,7 +4237,8 @@
             srcEl.muted = true;
             srcEl.playsInline = true;
           }
-          srcEl.style.cssText = 'position:absolute;width:1px;height:1px;opacity:0.001;pointer-events:none;';
+          // Mantém dimensões reais fora da vista (em vez de 1px) para que o Chromium/CAM não pause a animação dos frames do GIF
+          srcEl.style.cssText = 'position:absolute;top:0;left:0;width:640px;height:640px;opacity:0.01;pointer-events:none;z-index:-1;';
           layer.appendChild(srcEl);
 
           // Canvas 640x640 estático em cache: só recalcula os filtros quando um slider muda (ou quando há vídeo/GIF animado)
@@ -4422,7 +4425,16 @@
             }
 
             // Se for imagem estática, não precisa ficar rodando loop contínuo após o primeiro desenho!
-            if (isVideo || isAnimatedGif || !srcEl.complete) {
+            if (isVideo || isAnimatedGif || !srcEl.complete || srcEl.naturalWidth === 0) {
+              bgCanvasAnimFrame = requestAnimationFrame(renderBgFrame);
+            } else {
+              bgCanvasAnimFrame = null;
+            }
+          };
+
+          forceRedrawBgFrameFn = () => {
+            bgFilterDirty = true;
+            if (!bgCanvasAnimFrame) {
               bgCanvasAnimFrame = requestAnimationFrame(renderBgFrame);
             }
           };
@@ -4436,7 +4448,9 @@
       } else {
         // Apenas marca o cache de filtros como sujo para redesenhar imediatamente sem recriar o canvas
         bgFilterDirty = true;
-        if (!bgCanvasAnimFrame && mediaSrc) {
+        if (forceRedrawBgFrameFn) {
+          forceRedrawBgFrameFn();
+        } else if (!bgCanvasAnimFrame && mediaSrc) {
           layer.dataset.bgSig = '';
           return applyStageBackground(true);
         }
