@@ -995,6 +995,11 @@
       }
     })();
 
+    // Verifica se o link atual possui configuração embutida na URL (?k64=) ou HTML exportado
+    const HAS_EMBEDDED_OR_HASH_CONFIG = Boolean(
+      window.__EMBEDDED_KRAKEN_PROJECT__ || (window.location.hash && window.location.hash.includes('k64='))
+    );
+
     let isPageVisible = !document.hidden;
     document.addEventListener('visibilitychange', () => {
       isPageVisible = !document.hidden;
@@ -1868,6 +1873,44 @@
           liveAudioEngine.remoteTimestamp = Date.now();
         }
       };
+    }
+
+    // Sincronização automática via localStorage entre abas/janelas no mesmo navegador/host
+    window.addEventListener('storage', async (ev) => {
+      if (ev.key === 'kraken_os_project_v5' && ev.newValue) {
+        try {
+          const parsed = JSON.parse(ev.newValue);
+          if (parsed && Array.isArray(parsed.widgets)) {
+            project = parsed;
+            lastTelemetryRenderSig = '';
+            await preloadStickerAssets();
+            syncGlobalScaleControlsUI();
+            applyStageBackground(true);
+            renderStageWidgets();
+          }
+        } catch (e) {}
+      }
+    });
+
+    // No modo hardware (?kraken=1), recarrega também se o usuário atualizar o localStorage em outro processo no mesmo host
+    if (IS_KRAKEN_HARDWARE_MODE && !HAS_EMBEDDED_OR_HASH_CONFIG) {
+      let lastSavedProjectJson = localStorage.getItem('kraken_os_project_v5') || '';
+      setInterval(async () => {
+        try {
+          const current = localStorage.getItem('kraken_os_project_v5') || '';
+          if (current && current !== lastSavedProjectJson) {
+            lastSavedProjectJson = current;
+            const parsed = JSON.parse(current);
+            if (parsed && Array.isArray(parsed.widgets)) {
+              project = parsed;
+              lastTelemetryRenderSig = '';
+              await preloadStickerAssets();
+              applyStageBackground(true);
+              renderStageWidgets();
+            }
+          }
+        } catch (e) {}
+      }, 1000);
     }
 
     function persistAndSyncProject() {
