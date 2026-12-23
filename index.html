@@ -1285,192 +1285,10 @@
         background: { mediaType: 'none', mediaUrl: '', opacity: 50, scale: 100, posX: 0, posY: 0, blur: 0, brightness: 100, contrast: 100, saturate: 100, hueRotate: 0, grayscale: 0, sepia: 0, vignette: 65, blendMode: 'normal' },
         widgets: [
           { id: 'c_arc1', type: 'radial', name: 'Anel Cryo Externo', x: 320, y: 320, radius: 272, thickness: 18, startAngle: 135, sweepAngle: 270, radialStyle: 'energy_flow', sensor: 'liquid_temp', color: '#00f0ff', trackColor: '#101824', glow: 14 },
-          { id: 'c_arc2', type: 'tachometer', name: 'Sub-Anel CPU', x: 320, y: 320, radius: 236, thickness: 10, startAngle: 135, sweepAngle: 270, segments: 32, sensor: 'cpu_load', color: '#38bdf8', trackColor: '#0e131d', glow: 6 },
-          { id: 'c_stk', type: 'sticker', name: 'Sticker Reator Central', x: 320, y: 120, width: 100, height: 100, url: BUILTIN_ANIMATED_STICKERS.reactor, embeddedDataUrl: BUILTIN_ANIMATED_STICKERS.reactor, maskShape: 'circle', blendMode: 'screen', showBorder: false, color: '#00f0ff', glow: 8 },
-          { id: 'c_liq', type: 'telemetry_card', name: 'Temp Líquido Central', x: 320, y: 245, sensor: 'liquid_temp', title: 'LIQUID CORE', fontSize: 82, labelSize: 18, unitSize: 32, fontWeight: 800, fontFamily: 'Orbitron', color: '#ffffff', accentColor: '#00f0ff', glow: 14 },
-          { id: 'c_cpu', type: 'dual_pill', name: 'Resumo CPU (°C / W)', x: 185, y: 365, sensorA: 'cpu_temp', sensorB: 'cpu_power', fontSize: 22, unitSize: 15, fontWeight: 800, color: '#00f0ff', bgColor: '#0c1622' },
-          { id: 'c_gpu', type: 'dual_pill', name: 'Resumo GPU (°C / W)', x: 455, y: 365, sensorA: 'gpu_temp', sensorB: 'gpu_power', fontSize: 22, unitSize: 15, fontWeight: 800, color: '#38bdf8', bgColor: '#0c1622' },
-          { id: 'c_ram', type: 'dual_pill', name: 'Resumo RAM (GB / %)', x: 320, y: 435, sensorA: 'ram_used', sensorB: 'ram_percent', fontSize: 20, unitSize: 14, fontWeight: 800, color: '#b8ff01', bgColor: '#0c1622' },
-          { id: 'c_pump', type: 'sensor', name: 'RPM Bomba', x: 320, y: 505, sensor: 'pump_rpm', prefix: 'FLOW ', showUnit: true, fontSize: 22, labelSize: 16, unitSize: 15, fontWeight: 800, fontFamily: 'JetBrains Mono', color: '#7dd3fc', glow: 0 }
-        ]
-      },
-      holo_gif: {
-        name: '09 // Holo-GIF + Áudio FFT',
-        category: 'animated',
-        badge: 'GIF + ÁUDIO',
-        desc: 'Fundo Synthwave + Mini GIF central + Espectro de Áudio',
-        globalZoom: 100,
-        globalFontScale: 105,
-        background: {
-          mediaType: 'url',
-          mediaUrl: BUILTIN_ANIMATED_STICKERS.synthsun,
-          opacity: 55, scale: 115, posX: 0, posY: 0, blur: 0, brightness: 95, contrast: 115, saturate: 120, hueRotate: 0, grayscale: 0, sepia: 0, vignette: 75, blendMode: 'normal'
-        },
-        widgets: [
-          { id: 'h_arc_l', type: 'radial', name: 'Arco Esquerdo CPU', x: 320, y: 320, radius: 276, thickness: 14, startAngle: 140, sweepAngle: 85, sensor: 'cpu_temp', color: '#ff3b00', trackColor: '#151520', glow: 12 },
-          { id: 'h_arc_r', type: 'radial', name: 'Arco Direito GPU', x: 320, y: 320, radius: 276, thickness: 14, startAngle: 315, sweepAngle: 85, sensor: 'gpu_temp', color: '#00f0ff', trackColor: '#151520', glow: 12 },
-          { id: 'h_clk', type: 'clock', name: 'Hora Topo', x: 320, y: 78, format: 'HH:MM', fontSize: 34, fontWeight: 800, fontFamily: 'Chakra Petch', color: '#ffffff', glow: 10 },
-          { id: 'h_mini_gif', type: 'sticker', name: 'Mini GIF Central', x: 320, y: 250, width: 150, height: 150, url: BUILTIN_ANIMATED_STICKERS.reactor, embeddedDataUrl: BUILTIN_ANIMATED_STICKERS.reactor, maskShape: 'circle', blendMode: 'screen', showBorder: true, color: '#00f0ff', glow: 12 },
-          { id: 'h_cpu', type: 'telemetry_card', name: 'Card CPU Lateral', x: 135, y: 310, sensor: 'cpu_temp', title: 'CPU', fontSize: 56, labelSize: 16, unitSize: 22, fontWeight: 800, fontFamily: 'Chakra Petch', color: '#ffffff', accentColor: '#ff3b00', glow: 10 },
-          { id: 'h_gpu', type: 'telemetry_card', name: 'Card GPU Lateral', x: 505, y: 310, sensor: 'gpu_temp', title: 'GPU', fontSize: 56, labelSize: 16, unitSize: 22, fontWeight: 800, fontFamily: 'Chakra Petch', color: '#ffffff', accentColor: '#00f0ff', glow: 10 },
-          { id: 'h_liq', type: 'dual_pill', name: 'Pílula Base Líquido/RAM', x: 320, y: 475, sensorA: 'liquid_temp', sensorB: 'ram_percent', fontSize: 22, unitSize: 15, fontWeight: 800, color: '#b8ff01', bgColor: '#090910' },
-          { id: 'h_spec', type: 'spectrum', name: 'Espectro Base', x: 320, y: 545, width: 220, height: 42, barCount: 18, sensitivity: 140, spectrumStyle: 'bars', color: '#00f0ff', secondaryColor: '#ff3b00', glow: 6 }
-        ]
-      },
-      overclock_bench: {
-        name: '10 // Overclock & Watts XL',
-        category: 'static',
-        badge: 'BENCH',
-        desc: 'Gráficos duplos em tempo real + Consumo em Watts (W)',
-        globalZoom: 100,
-        globalFontScale: 105,
-        background: { mediaType: 'none', mediaUrl: '', opacity: 50, scale: 100, posX: 0, posY: 0, blur: 0, brightness: 100, contrast: 100, saturate: 100, hueRotate: 0, grayscale: 0, sepia: 0, vignette: 55, blendMode: 'normal' },
-        widgets: [
-          { id: 'o_tach', type: 'tachometer', name: 'Anel Carga Total', x: 320, y: 320, radius: 274, thickness: 14, startAngle: 135, sweepAngle: 270, segments: 36, sensor: 'cpu_load', color: '#b8ff01', trackColor: '#151520', glow: 8 },
-          { id: 'o_c1', type: 'telemetry_card', name: 'CPU Temp', x: 190, y: 175, sensor: 'cpu_temp', title: 'CPU TEMP', fontSize: 58, labelSize: 15, unitSize: 24, fontWeight: 800, fontFamily: 'Chakra Petch', color: '#ffffff', accentColor: '#b8ff01', glow: 0 },
-          { id: 'o_c2', type: 'telemetry_card', name: 'GPU Temp', x: 450, y: 175, sensor: 'gpu_temp', title: 'GPU TEMP', fontSize: 58, labelSize: 15, unitSize: 24, fontWeight: 800, fontFamily: 'Chakra Petch', color: '#ffffff', accentColor: '#ff3b00', glow: 0 },
-          { id: 'o_p1', type: 'dual_pill', name: 'CPU Clock & Watts', x: 190, y: 255, sensorA: 'cpu_freq', sensorB: 'cpu_power', fontSize: 18, unitSize: 13, fontWeight: 800, color: '#b8ff01', bgColor: '#14141f' },
-          { id: 'o_p2', type: 'dual_pill', name: 'GPU Clock & Watts', x: 450, y: 255, sensorA: 'gpu_freq', sensorB: 'gpu_power', fontSize: 18, unitSize: 13, fontWeight: 800, color: '#ff3b00', bgColor: '#14141f' },
-          { id: 'o_ch1', type: 'chart', name: 'Gráfico CPU Temp', x: 205, y: 345, width: 205, height: 68, sensor: 'cpu_temp', title: 'CPU LOG', labelSize: 13, color: '#b8ff01', showLabel: true },
-          { id: 'o_ch2', type: 'chart', name: 'Gráfico GPU Temp', x: 435, y: 345, width: 205, height: 68, sensor: 'gpu_temp', title: 'GPU LOG', labelSize: 13, color: '#ff3b00', showLabel: true },
-          { id: 'o_ram', type: 'seg_bar', name: 'Barra Potência Sistema W', x: 320, y: 428, width: 320, height: 22, segments: 20, barStyle: 'gradient', sensor: 'sys_power', color: '#00f0ff', secondaryColor: '#ff3b00', trackColor: '#171722' },
-          { id: 'o_liq', type: 'dual_pill', name: 'Líquido + Sistema Watts', x: 320, y: 495, sensorA: 'liquid_temp', sensorB: 'sys_power', fontSize: 21, unitSize: 14, fontWeight: 800, color: '#00f0ff', bgColor: '#12121c' }
-        ]
-      },
-      cyberpunk_hud: {
-        name: '11 // Cyberpunk Night City',
-        category: 'animated',
-        badge: 'CYBER 2077',
-        desc: 'Arcos chanfrados glitch + Scanner Laser + Equalizador',
-        globalZoom: 100,
-        globalFontScale: 105,
-        background: { mediaType: 'none', mediaUrl: '', opacity: 50, scale: 100, posX: 0, posY: 0, blur: 0, brightness: 100, contrast: 100, saturate: 100, hueRotate: 0, grayscale: 0, sepia: 0, vignette: 65, blendMode: 'normal' },
-        widgets: [
-          { id: 'cp_ret', type: 'reticle', name: 'Anel Cyber HUD', x: 320, y: 320, radius: 294, color: '#fcee0a', style: 'cyber_hud', opacity: 85, locked: true },
-          { id: 'cp_arc_cpu', type: 'tachometer', name: 'Cyber Blades CPU', x: 320, y: 320, radius: 258, thickness: 18, startAngle: 135, sweepAngle: 122, segments: 18, tachStyle: 'blades', sensor: 'cpu_load', color: '#fcee0a', secondaryColor: '#ff0055', trackColor: '#1b1908', glow: 10 },
-          { id: 'cp_arc_gpu', type: 'tachometer', name: 'Cyber Blades GPU', x: 320, y: 320, radius: 258, thickness: 18, startAngle: 283, sweepAngle: 122, segments: 18, tachStyle: 'blades', sensor: 'gpu_load', color: '#00f0ff', secondaryColor: '#fcee0a', trackColor: '#081a1f', glow: 10 },
-          { id: 'cp_rail_liq', type: 'radial', name: 'Cyber Rail Líquido', x: 320, y: 320, radius: 256, thickness: 12, startAngle: 52, sweepAngle: 76, radialStyle: 'cyber_rail', sensor: 'liquid_temp', color: '#ff0055', secondaryColor: '#fcee0a', trackColor: '#220915', glow: 10 },
-          { id: 'cp_hdr', type: 'label', name: 'Tag Night City', x: 320, y: 76, text: 'NC // BIOMONITOR v2.077', fontSize: 15, fontWeight: 800, fontFamily: 'Orbitron', color: '#fcee0a', letterSpacing: 3, glow: 6 },
-          { id: 'cp_watts', type: 'dual_pill', name: 'Potência Cyber W', x: 320, y: 132, sensorA: 'cpu_power', sensorB: 'gpu_power', fontSize: 19, unitSize: 13, fontWeight: 800, color: '#fcee0a', bgColor: '#181406' },
-          { id: 'cp_cpu', type: 'telemetry_card', name: 'Bloco CPU Cyber', x: 185, y: 218, sensor: 'cpu_temp', title: 'CPU // OVERDRIVE', fontSize: 64, labelSize: 14, unitSize: 26, fontWeight: 800, fontFamily: 'Rajdhani', color: '#fcee0a', accentColor: '#ff0055', glow: 8 },
-          { id: 'cp_gpu', type: 'telemetry_card', name: 'Bloco GPU Cyber', x: 455, y: 218, sensor: 'gpu_temp', title: 'GPU // OPTICS', fontSize: 64, labelSize: 14, unitSize: 26, fontWeight: 800, fontFamily: 'Rajdhani', color: '#00f0ff', accentColor: '#fcee0a', glow: 8 },
-          { id: 'cp_bar_cpu', type: 'seg_bar', name: 'Barra Cyber CPU %', x: 185, y: 304, width: 195, height: 22, segments: 12, barStyle: 'cyber_scanner', sensor: 'cpu_load', title: 'CPU LOAD', showHeader: false, color: '#fcee0a', secondaryColor: '#ff0055', trackColor: '#1e1b0a' },
-          { id: 'cp_bar_gpu', type: 'seg_bar', name: 'Barra Cyber GPU %', x: 455, y: 304, width: 195, height: 22, segments: 12, barStyle: 'cyber_scanner', sensor: 'gpu_load', title: 'GPU LOAD', showHeader: false, color: '#00f0ff', secondaryColor: '#ff0055', trackColor: '#091d24' },
-          { id: 'cp_bar_ram', type: 'seg_bar', name: 'Barra Glitch RAM', x: 320, y: 382, width: 330, height: 38, segments: 20, barStyle: 'cyber_glitch', sensor: 'ram_percent', title: 'CYBERDECK RAM', labelSize: 13, showHeader: true, color: '#ff0055', secondaryColor: '#00f0ff', trackColor: '#1f0c18' },
-          { id: 'cp_liq_card', type: 'telemetry_card', name: 'Coolant Core', x: 320, y: 478, sensor: 'liquid_temp', title: 'COOLANT // CRYO', fontSize: 44, labelSize: 13, unitSize: 20, fontWeight: 800, fontFamily: 'Orbitron', color: '#00f0ff', accentColor: '#fcee0a', glow: 8 },
-          { id: 'cp_spec', type: 'spectrum', name: 'Audio Cyberlink', x: 320, y: 552, width: 210, height: 36, barCount: 18, sensitivity: 145, spectrumStyle: 'bars', color: '#fcee0a', secondaryColor: '#ff0055', glow: 6 }
+          { id: 'c_arc2', type: 'tachometer', name: 'Sub-Anel CPU', x: 320, y: 320, radius: 236, thickness: 10, startAngle: 135, sweepAngle: 270, segments: 32, sensor: 'cpu_load', color: '#38bdf8', trackColor: '#0e131d', glow: 6 }
         ]
       }
     };
-
-    let currentPresetFilter = 'all';
-
-    function setStudioTheme(themeName) {
-      document.body.setAttribute('data-studio-theme', themeName);
-      try { localStorage.setItem('kraken_studio_ui_theme', themeName); } catch (e) {}
-    }
-
-    function filterPresetsGallery(filterType) {
-      currentPresetFilter = filterType;
-      ['all', 'animated', 'static'].forEach(k => {
-        const b = document.getElementById(`flt-btn-${k}`);
-        if (b) b.classList.toggle('active', k === filterType);
-      });
-      renderPresetsGalleryList();
-    }
-
-    function renderPresetsGalleryList() {
-      const container = document.getElementById('presets-gallery-container');
-      if (!container) return;
-      const query = (document.getElementById('preset-search-input')?.value || '').toLowerCase().trim();
-
-      const entries = Object.entries(ARTISANAL_PRESETS).filter(([key, p]) => {
-        if (currentPresetFilter !== 'all' && p.category !== currentPresetFilter) return false;
-        if (query && !p.name.toLowerCase().includes(query) && !(p.desc || '').toLowerCase().includes(query) && !(p.badge || '').toLowerCase().includes(query)) {
-          return false;
-        }
-        return true;
-      });
-
-      container.innerHTML = entries.map(([key, p]) => {
-        const isAnim = p.category === 'animated';
-        const badgeStyle = isAnim
-          ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30'
-          : 'bg-white/10 text-slate-300';
-        return `
-          <button onclick="applyArtisanalPreset('${key}')" class="w-full p-3 rounded-xl bg-[#12121c] hover:bg-[#1b1e2e] text-left transition flex items-center justify-between group">
-            <div class="pr-2">
-              <div class="flex items-center space-x-1.5">
-                <span class="font-mono font-bold text-xs text-white group-hover:text-[#00f0ff] transition">${p.name}</span>
-              </div>
-              <div class="text-[10px] text-slate-400 mt-0.5 line-clamp-1">${p.desc || ''}</div>
-            </div>
-            <span class="text-[9px] font-mono px-2 py-0.5 rounded-full shrink-0 ${badgeStyle}">${isAnim ? '✨ ' : ''}${p.badge || p.category.toUpperCase()}</span>
-          </button>
-        `;
-      }).join('');
-    }
-
-    /*************************************************************************
-     * 1. BANCO INDEXEDDB LOCAL PARA GIFS, STICKERS E VÍDEOS
-     *************************************************************************/
-    const DB_NAME = 'KrakenOS_MediaDB_v5';
-    const STORE_NAME = 'media_assets';
-    const stickerBlobCache = {};
-
-    function openMediaDB() {
-      return new Promise((resolve, reject) => {
-        const req = indexedDB.open(DB_NAME, 1);
-        req.onupgradeneeded = (e) => {
-          const db = e.target.result;
-          if (!db.objectStoreNames.contains(STORE_NAME)) {
-            db.createObjectStore(STORE_NAME);
-          }
-        };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      });
-    }
-
-    async function saveMediaAsset(key, dataUrl, mimeType) {
-      try {
-        const db = await openMediaDB();
-        return new Promise((resolve, reject) => {
-          const tx = db.transaction(STORE_NAME, 'readwrite');
-          tx.objectStore(STORE_NAME).put({ dataUrl, mimeType, updated: Date.now() }, key);
-          tx.oncomplete = () => resolve(true);
-          tx.onerror = () => reject(tx.error);
-        });
-      } catch (e) {
-        return false;
-      }
-    }
-
-    async function getMediaAsset(key) {
-      try {
-        const db = await openMediaDB();
-        return new Promise((resolve) => {
-          const tx = db.transaction(STORE_NAME, 'readonly');
-          const req = tx.objectStore(STORE_NAME).get(key);
-          req.onsuccess = () => resolve(req.result || null);
-          req.onerror = () => resolve(null);
-        });
-      } catch (e) {
-        return null;
-      }
-    }
-
-    async function preloadStickerAssets() {
-      if (!project || !Array.isArray(project.widgets)) return;
-      for (const w of project.widgets) {
-        if (w.type === 'sticker' && w.assetKey && !stickerBlobCache[w.assetKey]) {
-          const asset = await getMediaAsset(w.assetKey);
-          if (asset && asset.dataUrl) {
-            stickerBlobCache[w.assetKey] = asset;
-          }
-        }
-      }
-    }
 
     /*************************************************************************
      * 2. CATÁLOGO DE SENSORES (INCLUINDO WATTS DE CPU / GPU / SISTEMA)
@@ -2187,6 +2005,167 @@
           if (el.innerHTML !== html) el.innerHTML = html;
         }
 
+        // 1.5 PÍLULA DUPLA (DUAL PILL: WATTS, CLOCK + LOAD, ETC.)
+        else if (w.type === 'dual_pill') {
+          const sA = w.sensorA || 'cpu_power';
+          const sB = w.sensorB || 'gpu_power';
+          const mA = SENSORS_CATALOG[sA] || { unit: '', short: 'A' };
+          const mB = SENSORS_CATALOG[sB] || { unit: '', short: 'B' };
+          const vA = formatReading(sA);
+          const vB = formatReading(sB);
+          const mainPx = Math.round((w.fontSize || 19) * gFont);
+          const unitPx = Math.round((w.unitSize || 13) * gFont);
+          const priColor = w.color || '#b8ff01';
+          const secColor = w.secondaryColor || '#00f0ff';
+          const bgCol = w.bgColor || '#12121c';
+          const sig = `dp_${sA}_${vA}_${sB}_${vB}_${mainPx}_${unitPx}_${priColor}_${secColor}_${bgCol}_${isSelected}`;
+
+          el.style.width = 'auto';
+          el.style.height = 'auto';
+          if (el.dataset.sig !== sig) {
+            el.dataset.sig = sig;
+            el.innerHTML = `
+              ${coordBadge}${scaleHandle}
+              <div class="flex items-center space-x-2.5 px-3 py-1 rounded-full border border-white/10 pointer-events-none whitespace-nowrap" style="background:${bgCol};font-family:'${w.fontFamily || 'JetBrains Mono'}',monospace;font-weight:${w.fontWeight || 800};${buildSvgFilterStyle(w, priColor)}">
+                <span style="font-size:${mainPx}px;color:#ffffff;">${vA}<small style="font-size:${unitPx}px;color:${priColor};margin-left:1px;">${mA.unit}</small></span>
+                <span class="opacity-30" style="color:#ffffff;font-size:${unitPx}px;">/</span>
+                <span style="font-size:${mainPx}px;color:#ffffff;">${vB}<small style="font-size:${unitPx}px;color:${secColor};margin-left:1px;">${mB.unit}</small></span>
+              </div>
+            `;
+          }
+        }
+
+        // 2. ARCO RADIAL ULTRA-LEVE (1, 2 E 3 LINHAS CONCÊNTRICAS — SEM SMIL)
+        else if (w.type === 'radial') {
+          const r = Math.max(20, Number(w.radius) || 220);
+          const thick = Math.max(2, Number(w.thickness) || 14);
+          const startA = w.startAngle ?? 135;
+          const sweepA = w.sweepAngle ?? 270;
+          const style = w.radialStyle || 'solid';
+          const sA = w.sensor || 'cpu_load';
+          const sB = w.sensorB || 'gpu_load';
+          const sC = w.sensorC || 'liquid_temp';
+          const pA = getNormalizedSensor(sA);
+          const pB = getNormalizedSensor(sB);
+          const pC = getNormalizedSensor(sC);
+          const multiCnt = style === 'triple_hud' ? 3 : (style === 'multi_dual' || style === 'cyber_telemetry') ? 2 : (Number(w.multiLineCount) || 1);
+          const priColor = w.color || '#00f0ff';
+          const secColor = w.secondaryColor || '#fcee0a';
+          const terColor = w.tertiaryColor || '#ff0055';
+          const trkColor = w.trackColor || '#161622';
+          const size = (r + thick + 16) * 2;
+          const cx = size / 2;
+          const cy = size / 2;
+          const sig = `rad_${style}_${multiCnt}_${r}_${thick}_${startA}_${sweepA}_${sA}_${Math.round(pA * 100)}_${sB}_${Math.round(pB * 100)}_${sC}_${Math.round(pC * 100)}_${priColor}_${secColor}_${terColor}_${trkColor}_${w.useGradient ? 1 : 0}_${isSelected}`;
+
+          el.style.width = `${size}px`;
+          el.style.height = `${size}px`;
+          if (el.dataset.sig !== sig) {
+            el.dataset.sig = sig;
+            const gradId = `rgrad_${w.id}`;
+            const strokeA = w.useGradient ? `url(#${gradId})` : priColor;
+            const dashAttr = style === 'dashed' ? 'stroke-dasharray="10 8"' : '';
+            let svgInner = `<defs>${buildSvgGradientDef(gradId, w, priColor)}</defs>`;
+
+            // Linha A (Externa / Principal)
+            svgInner += `<path d="${polarArcPath(cx, cy, r, startA, sweepA)}" fill="none" stroke="${trkColor}" stroke-width="${thick}" stroke-linecap="round" ${dashAttr}/>`;
+            svgInner += `<path d="${polarArcPath(cx, cy, r, startA, Math.max(1, sweepA * pA))}" fill="none" stroke="${strokeA}" stroke-width="${thick}" stroke-linecap="round" ${dashAttr}/>`;
+
+            // Escala graduada leve para chrono_hud
+            if (style === 'chrono_hud') {
+              const steps = 20;
+              for (let i = 0; i <= steps; i++) {
+                const ang = startA + (i / steps) * sweepA;
+                const isMajor = i % 5 === 0;
+                const p1 = polarToCartesian(cx, cy, r - thick * 0.7, ang);
+                const p2 = polarToCartesian(cx, cy, r - thick * 0.7 - (isMajor ? 10 : 5), ang);
+                svgInner += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${i / steps <= pA ? priColor : '#334155'}" stroke-width="${isMajor ? 2 : 1}"/>`;
+              }
+            }
+
+            // Linha B (Secundária Concêntrica)
+            if (multiCnt >= 2) {
+              const rB = Math.max(14, r - thick - 6);
+              const tB = Math.max(2, Math.round(thick * 0.78));
+              svgInner += `<path d="${polarArcPath(cx, cy, rB, startA, sweepA)}" fill="none" stroke="${trkColor}" stroke-width="${tB}" stroke-linecap="round"/>`;
+              svgInner += `<path d="${polarArcPath(cx, cy, rB, startA, Math.max(1, sweepA * pB))}" fill="none" stroke="${secColor}" stroke-width="${tB}" stroke-linecap="round"/>`;
+            }
+
+            // Linha C (Terciária Concêntrica)
+            if (multiCnt >= 3) {
+              const rC = Math.max(10, r - thick * 2 - 11);
+              const tC = Math.max(2, Math.round(thick * 0.65));
+              svgInner += `<path d="${polarArcPath(cx, cy, rC, startA, sweepA)}" fill="none" stroke="${trkColor}" stroke-width="${tC}" stroke-linecap="round"/>`;
+              svgInner += `<path d="${polarArcPath(cx, cy, rC, startA, Math.max(1, sweepA * pC))}" fill="none" stroke="${terColor}" stroke-width="${tC}" stroke-linecap="round"/>`;
+            }
+
+            // Cursor luminoso estático na ponta do arco principal
+            if (style === 'cyber_rail' || style === 'energy_flow' || style === 'chrono_hud') {
+              const tip = polarToCartesian(cx, cy, r, startA + sweepA * pA);
+              svgInner += `<circle cx="${tip.x.toFixed(1)}" cy="${tip.y.toFixed(1)}" r="${Math.max(3, thick * 0.45)}" fill="#ffffff"/>`;
+            }
+
+            el.innerHTML = `${coordBadge}${scaleHandle}<svg class="pointer-events-none" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="overflow:visible;${buildSvgFilterStyle(w, priColor)}">${svgInner}</svg>`;
+          }
+        }
+
+        // 3. TACÔMETRO SEGMENTADO ULTRA-LEVE (1, 2 E 3 LINHAS — SEM SMIL)
+        else if (w.type === 'tachometer') {
+          const r = Math.max(20, Number(w.radius) || 235);
+          const thick = Math.max(2, Number(w.thickness) || 16);
+          const startA = w.startAngle ?? 135;
+          const sweepA = w.sweepAngle ?? 270;
+          const segs = Math.max(6, Math.min(48, Number(w.segments) || 20));
+          const style = w.tachStyle || 'blocks';
+          const sA = w.sensor || 'cpu_load';
+          const sB = w.sensorB || 'gpu_load';
+          const sC = w.sensorC || 'liquid_temp';
+          const pA = getNormalizedSensor(sA);
+          const pB = getNormalizedSensor(sB);
+          const pC = getNormalizedSensor(sC);
+          const multiCnt = style === 'triple_matrix' ? 3 : style === 'dual_track' ? 2 : (Number(w.multiLineCount) || 1);
+          const priColor = w.color || '#fcee0a';
+          const secColor = w.secondaryColor || '#00f0ff';
+          const terColor = w.tertiaryColor || '#ff0055';
+          const trkColor = w.trackColor || '#181824';
+          const size = (r + thick + 16) * 2;
+          const cx = size / 2;
+          const cy = size / 2;
+          const sig = `tach_${style}_${multiCnt}_${r}_${thick}_${startA}_${sweepA}_${segs}_${sA}_${Math.round(pA * 100)}_${sB}_${Math.round(pB * 100)}_${sC}_${Math.round(pC * 100)}_${priColor}_${secColor}_${terColor}_${trkColor}_${isSelected}`;
+
+          el.style.width = `${size}px`;
+          el.style.height = `${size}px`;
+          if (el.dataset.sig !== sig) {
+            el.dataset.sig = sig;
+            let svgInner = '';
+            const drawTrack = (rad, tk, prog, colActive) => {
+              const stepDeg = sweepA / segs;
+              const gapDeg = Math.min(stepDeg * 0.28, 3.2);
+              const activeSegs = Math.round(prog * segs);
+              for (let i = 0; i < segs; i++) {
+                const a0 = startA + i * stepDeg + gapDeg / 2;
+                const a1 = startA + (i + 1) * stepDeg - gapDeg / 2;
+                const segSweep = Math.max(0.6, a1 - a0);
+                const col = i < activeSegs ? colActive : trkColor;
+                if (style === 'reactor' || style === 'equalizer_arc') {
+                  const mid = (a0 + a1) / 2;
+                  const p1 = polarToCartesian(cx, cy, rad - tk / 2, mid);
+                  const p2 = polarToCartesian(cx, cy, rad + tk / 2, mid);
+                  svgInner += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="${col}" stroke-width="${style === 'reactor' ? 4 : 3}" stroke-linecap="round"/>`;
+                } else {
+                  svgInner += `<path d="${polarArcPath(cx, cy, rad, a0, segSweep)}" fill="none" stroke="${col}" stroke-width="${tk}" stroke-linecap="butt"/>`;
+                }
+              }
+            };
+
+            drawTrack(r, thick, pA, priColor);
+            if (multiCnt >= 2) drawTrack(Math.max(14, r - thick - 6), Math.max(2, Math.round(thick * 0.78)), pB, secColor);
+            if (multiCnt >= 3) drawTrack(Math.max(10, r - thick * 2 - 11), Math.max(2, Math.round(thick * 0.65)), pC, terColor);
+
+            el.innerHTML = `${coordBadge}${scaleHandle}<svg class="pointer-events-none" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="overflow:visible;${buildSvgFilterStyle(w, priColor)}">${svgInner}</svg>`;
+          }
+        }
+
         // 19. NÚCLEO PLASMA LITE (PLASMA CORE MULTI-CAMADAS SEM LOOP SMIL PESADO)
         else if (w.type === 'plasma_core') {
           const size = w.size || 110;
@@ -2398,6 +2377,137 @@
             </div>
           `;
           if (el.innerHTML !== html) el.innerHTML = html;
+        }
+
+        // 7.5 BARRAS LINEARES (SEG_BAR — 16 ESTILOS EM SVG PURO ULTRA-LEVE)
+        else if (w.type === 'seg_bar') {
+          const width = Math.max(60, Number(w.width) || 260);
+          const height = Math.max(10, Number(w.height) || 22);
+          const segs = Math.max(4, Math.min(48, Number(w.segments) || 18));
+          const style = w.barStyle || 'cells';
+          const sKey = w.sensor || 'cpu_load';
+          const sKeyB = w.sensorB || 'gpu_load';
+          const sKeyC = w.sensorC || 'ram_percent';
+          const meta = SENSORS_CATALOG[sKey] || { short: 'LOAD', unit: '%' };
+          const pA = getNormalizedSensor(sKey);
+          const pB = getNormalizedSensor(sKeyB);
+          const pC = getNormalizedSensor(sKeyC);
+          const priColor = w.color || '#b8ff01';
+          const secColor = w.secondaryColor || '#00f0ff';
+          const terColor = w.tertiaryColor || '#ff0055';
+          const trkColor = w.trackColor || '#181826';
+          const lblPx = Math.round((w.labelSize || 12) * gFont);
+          const headerH = w.showHeader ? (lblPx + 6) : 0;
+          const barValTxt = `${formatReading(sKey)}${meta.unit}`;
+
+          const sig = `sb_${style}_${sKey}_${Math.round(pA * 100)}_${Math.round(pB * 100)}_${Math.round(pC * 100)}_${width}_${height}_${segs}_${priColor}_${secColor}_${terColor}_${trkColor}_${w.showHeader ? 1 : 0}_${w.title || ''}_${isSelected}`;
+          el.style.width = `${width}px`;
+          el.style.height = `${height + headerH}px`;
+
+          if (el.dataset.sig !== sig) {
+            el.dataset.sig = sig;
+            const svgFilter = buildSvgFilterStyle(w, priColor);
+            const gradId = `sbgrad_${w.id}`;
+            let svgInner = `<defs>${buildSvgGradientDef(gradId, w, priColor)}</defs>`;
+            const fillA = w.useGradient ? `url(#${gradId})` : priColor;
+
+            if (style === 'gradient' || style === 'plasma_stream' || style === 'cyber_scanner') {
+              const fillW = Math.max(0, pA * width);
+              svgInner += `<rect x="0" y="2" width="${width}" height="${height - 4}" rx="4" fill="${trkColor}"/>`;
+              svgInner += `<rect x="0" y="2" width="${fillW.toFixed(1)}" height="${height - 4}" rx="4" fill="${w.useGradient ? `url(#${gradId})` : fillA}"/>`;
+              if (fillW > 2) {
+                svgInner += `<rect x="${Math.max(0, fillW - 4).toFixed(1)}" y="0" width="4" height="${height}" rx="1.5" fill="#ffffff"/>`;
+              }
+            } else if (style === 'multi_dual_bar' || style === 'cyber_hud_dual') {
+              const rowH = Math.max(4, (height - 6) / 2);
+              svgInner += `<rect x="0" y="1" width="${width}" height="${rowH}" rx="2" fill="${trkColor}"/>`;
+              svgInner += `<rect x="0" y="1" width="${(pA * width).toFixed(1)}" height="${rowH}" rx="2" fill="${priColor}"/>`;
+              svgInner += `<rect x="0" y="${rowH + 5}" width="${width}" height="${rowH}" rx="2" fill="${trkColor}"/>`;
+              svgInner += `<rect x="0" y="${rowH + 5}" width="${(pB * width).toFixed(1)}" height="${rowH}" rx="2" fill="${secColor}"/>`;
+            } else if (style === 'multi_triple_bar') {
+              const rowH = Math.max(3, (height - 8) / 3);
+              svgInner += `<rect x="0" y="0" width="${width}" height="${rowH}" rx="1.5" fill="${trkColor}"/>`;
+              svgInner += `<rect x="0" y="0" width="${(pA * width).toFixed(1)}" height="${rowH}" rx="1.5" fill="${priColor}"/>`;
+              svgInner += `<rect x="0" y="${rowH + 4}" width="${width}" height="${rowH}" rx="1.5" fill="${trkColor}"/>`;
+              svgInner += `<rect x="0" y="${rowH + 4}" width="${(pB * width).toFixed(1)}" height="${rowH}" rx="1.5" fill="${secColor}"/>`;
+              svgInner += `<rect x="0" y="${(rowH + 4) * 2}" width="${width}" height="${rowH}" rx="1.5" fill="${trkColor}"/>`;
+              svgInner += `<rect x="0" y="${(rowH + 4) * 2}" width="${(pC * width).toFixed(1)}" height="${rowH}" rx="1.5" fill="${terColor}"/>`;
+            } else if (style === 'chevron') {
+              const gap = 3;
+              const cw = (width - gap * (segs - 1)) / segs;
+              const activeCount = Math.round(pA * segs);
+              const skew = Math.min(8, height * 0.45);
+              for (let i = 0; i < segs; i++) {
+                const x = i * (cw + gap);
+                const col = i < activeCount ? (i > segs * 0.8 ? secColor : fillA) : trkColor;
+                const pts = `${(x + skew).toFixed(1)},0 ${(x + cw + skew).toFixed(1)},0 ${(x + cw).toFixed(1)},${height} ${x.toFixed(1)},${height}`;
+                svgInner += `<polygon points="${pts}" fill="${col}"/>`;
+              }
+            } else if (style === 'cyber_chamfer' || style === 'cyber_glitch') {
+              const cut = Math.min(8, height * 0.35);
+              const pts = `${cut},0 ${width},0 ${width},${height - cut} ${width - cut},${height} 0,${height} 0,${cut}`;
+              svgInner += `<polygon points="${pts}" fill="${trkColor}" stroke="${secColor}" stroke-width="1" stroke-opacity="0.5"/>`;
+              const activeW = Math.max(0, (pA * (width - 6)));
+              svgInner += `<rect x="3" y="3" width="${activeW.toFixed(1)}" height="${Math.max(4, height - 6)}" fill="${fillA}"/>`;
+              if (style === 'cyber_glitch') {
+                svgInner += `<line x1="0" y1="2" x2="${width}" y2="2" stroke="${secColor}" stroke-width="1.5" stroke-dasharray="14 6"/>`;
+              }
+            } else if (style === 'equalizer') {
+              const gap = 3;
+              const cw = Math.max(2, (width - gap * (segs - 1)) / segs);
+              const activeCount = Math.round(pA * segs);
+              for (let i = 0; i < segs; i++) {
+                const x = i * (cw + gap);
+                const isOn = i < activeCount;
+                const hRatio = 0.45 + (i / segs) * 0.55;
+                const bh = Math.max(4, height * hRatio);
+                svgInner += `<rect x="${x.toFixed(1)}" y="${(height - bh).toFixed(1)}" width="${cw.toFixed(1)}" height="${bh.toFixed(1)}" rx="1" fill="${isOn ? fillA : trkColor}"/>`;
+                if (isOn) svgInner += `<rect x="${x.toFixed(1)}" y="${(height - bh - 2).toFixed(1)}" width="${cw.toFixed(1)}" height="2" fill="${secColor}"/>`;
+              }
+            } else if (style === 'dual_rail' || style === 'dual_cells_matrix') {
+              const gap = 3;
+              const cw = Math.max(2, (width - gap * (segs - 1)) / segs);
+              const rowH = Math.max(3, (height - 4) / 2);
+              const actA = Math.round(pA * segs);
+              const actB = Math.round(pB * segs);
+              for (let i = 0; i < segs; i++) {
+                const x = i * (cw + gap);
+                svgInner += `<rect x="${x.toFixed(1)}" y="0" width="${cw.toFixed(1)}" height="${rowH}" rx="1" fill="${i < actA ? priColor : trkColor}"/>`;
+                svgInner += `<rect x="${x.toFixed(1)}" y="${rowH + 4}" width="${cw.toFixed(1)}" height="${rowH}" rx="1" fill="${i < actB ? secColor : trkColor}"/>`;
+              }
+            } else if (style === 'ruler') {
+              const fillW = Math.max(0, pA * width);
+              svgInner += `<rect x="0" y="${height - 8}" width="${width}" height="8" rx="2" fill="${trkColor}"/>`;
+              svgInner += `<rect x="0" y="${height - 8}" width="${fillW.toFixed(1)}" height="8" rx="2" fill="${fillA}"/>`;
+              for (let i = 0; i <= segs; i++) {
+                const tx = (i / segs) * width;
+                const major = i % 5 === 0;
+                svgInner += `<line x1="${tx.toFixed(1)}" y1="${major ? 0 : 4}" x2="${tx.toFixed(1)}" y2="${height - 10}" stroke="${tx <= fillW ? priColor : '#475569'}" stroke-width="${major ? 2 : 1}"/>`;
+              }
+            } else {
+              const gap = 3;
+              const cw = Math.max(2, (width - gap * (segs - 1)) / segs);
+              const activeCount = Math.round(pA * segs);
+              for (let i = 0; i < segs; i++) {
+                const x = i * (cw + gap);
+                const col = i < activeCount ? (i >= segs - 3 ? secColor : fillA) : trkColor;
+                svgInner += `<rect x="${x.toFixed(1)}" y="0" width="${cw.toFixed(1)}" height="${height}" rx="2" fill="${col}"/>`;
+              }
+            }
+
+            el.innerHTML = `
+              ${coordBadge}${scaleHandle}
+              <div class="w-full h-full flex flex-col justify-end pointer-events-none" style="${svgFilter}">
+                ${w.showHeader ? `
+                  <div class="w-full flex justify-between items-center font-mono font-bold mb-1" style="font-size:${lblPx}px;color:${priColor};">
+                    <span>${w.title || meta.short}</span>
+                    <span>${barValTxt}</span>
+                  </div>
+                ` : ''}
+                <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">${svgInner}</svg>
+              </div>
+            `;
+          }
         }
 
         // 20. RADAR TÁTICO ORBITAL LITE (RADAR HUD SEM LOOP SMIL PESADO)
@@ -4271,231 +4381,265 @@
         layer.innerHTML = '';
 
         if (mediaSrc) {
-          const srcEl = document.createElement(isVideo ? 'video' : 'img');
-          srcEl.crossOrigin = 'anonymous';
-          srcEl.src = mediaSrc;
-          if (isVideo) {
-            srcEl.autoplay = true;
-            srcEl.loop = true;
-            srcEl.muted = true;
-            srcEl.playsInline = true;
-          }
-          // Mantém dimensões reais fora da vista (em vez de 1px) para que o Chromium/CAM não pause a animação dos frames do GIF
-          srcEl.style.cssText = 'position:absolute;top:0;left:0;width:640px;height:640px;opacity:0.01;pointer-events:none;z-index:-1;';
-          layer.appendChild(srcEl);
-
-          // Canvas 640x640 estático em cache: só recalcula os filtros quando um slider muda (ou quando há vídeo/GIF animado)
-          const canvas = document.createElement('canvas');
-          canvas.width = 640;
-          canvas.height = 640;
-          canvas.className = 'w-full h-full pointer-events-none block';
-          layer.appendChild(canvas);
-
-          const ctx = canvas.getContext('2d', { willReadFrequently: true });
-          const offCanvas = document.createElement('canvas');
-          offCanvas.width = 640;
-          offCanvas.height = 640;
-          const offCtx = offCanvas.getContext('2d', { willReadFrequently: true });
-
-          const applyCpuPixelFilters = (targetCtx, curBg) => {
-            const fBright = curBg.brightness !== undefined ? Number(curBg.brightness) : 100;
-            const fContrast = curBg.contrast !== undefined ? Number(curBg.contrast) : 100;
-            const fSaturate = curBg.saturate !== undefined ? Number(curBg.saturate) : 100;
-            const fHue = Number(curBg.hueRotate) || 0;
-            const fGray = Number(curBg.grayscale) || 0;
-            const fSepia = Number(curBg.sepia) || 0;
-            const fInvert = Number(curBg.invert) || 0;
-
-            if (
-              fBright === 100 && fContrast === 100 && fSaturate === 100 &&
-              fHue === 0 && fGray === 0 && fSepia === 0 && fInvert === 0
-            ) {
-              return;
+          // Para GIFs animados, renderiza o <img> diretamente com CSS transform/filter para que o Chromium/NZXT CAM nunca congele a animação
+          if (isAnimatedGif && !isVideo) {
+            const gifEl = document.createElement('img');
+            gifEl.src = mediaSrc;
+            gifEl.alt = 'Background GIF';
+            gifEl.className = 'w-full h-full pointer-events-none block';
+            gifEl.style.transformOrigin = 'center center';
+            layer.appendChild(gifEl);
+            forceRedrawBgFrameFn = null;
+          } else {
+            const srcEl = document.createElement(isVideo ? 'video' : 'img');
+            srcEl.crossOrigin = 'anonymous';
+            srcEl.src = mediaSrc;
+            if (isVideo) {
+              srcEl.autoplay = true;
+              srcEl.loop = true;
+              srcEl.muted = true;
+              srcEl.playsInline = true;
             }
+            // Mantém dimensões reais fora da vista (em vez de 1px) para que o Chromium/CAM não pause a animação dos frames
+            srcEl.style.cssText = 'position:absolute;top:0;left:0;width:640px;height:640px;opacity:0.01;pointer-events:none;z-index:-1;';
+            layer.appendChild(srcEl);
 
-            let imgData;
-            try {
-              imgData = targetCtx.getImageData(0, 0, 640, 640);
-            } catch (secErr) {
-              return;
-            }
+            // Canvas 640x640 estático em cache: só recalcula os filtros quando um slider muda (ou quando há vídeo)
+            const canvas = document.createElement('canvas');
+            canvas.width = 640;
+            canvas.height = 640;
+            canvas.className = 'w-full h-full pointer-events-none block';
+            layer.appendChild(canvas);
 
-            const data = imgData.data;
-            const bMult = fBright / 100;
-            const cMult = fContrast / 100;
-            const cOffset = 128 * (1 - cMult);
-            const sMult = fSaturate / 100;
-            const grayAmt = Math.min(1, Math.max(0, fGray / 100));
-            const sepiaAmt = Math.min(1, Math.max(0, fSepia / 100));
-            const invertAmt = Math.min(1, Math.max(0, fInvert / 100));
+            const ctx = canvas.getContext('2d', { willReadFrequently: true });
+            const offCanvas = document.createElement('canvas');
+            offCanvas.width = 640;
+            offCanvas.height = 640;
+            const offCtx = offCanvas.getContext('2d', { willReadFrequently: true });
 
-            const rad = (fHue * Math.PI) / 180;
-            const cosH = Math.cos(rad);
-            const sinH = Math.sin(rad);
-            const lumR = 0.213, lumG = 0.715, lumB = 0.072;
+            const applyPixelFilters = (targetCtx, curBg) => {
+              const fBright = curBg.brightness !== undefined ? Number(curBg.brightness) : 100;
+              const fContrast = curBg.contrast !== undefined ? Number(curBg.contrast) : 100;
+              const fSaturate = curBg.saturate !== undefined ? Number(curBg.saturate) : 100;
+              const fHue = Number(curBg.hueRotate) || 0;
+              const fGray = Number(curBg.grayscale) || 0;
+              const fSepia = Number(curBg.sepia) || 0;
+              const fInvert = Number(curBg.invert) || 0;
 
-            const h00 = lumR + cosH * (1 - lumR) + sinH * (-lumR);
-            const h01 = lumG + cosH * (-lumG) + sinH * (-lumG);
-            const h02 = lumB + cosH * (-lumB) + sinH * (1 - lumB);
-
-            const h10 = lumR + cosH * (-lumR) + sinH * 0.143;
-            const h11 = lumG + cosH * (1 - lumG) + sinH * 0.140;
-            const h12 = lumB + cosH * (-lumB) + sinH * (-0.283);
-
-            const h20 = lumR + cosH * (-lumR) + sinH * (-(1 - lumR));
-            const h21 = lumG + cosH * (-lumG) + sinH * lumG;
-            const h22 = lumB + cosH * (1 - lumB) + sinH * lumB;
-
-            for (let i = 0; i < data.length; i += 4) {
-              if (data[i + 3] === 0) continue;
-              let r = data[i];
-              let g = data[i + 1];
-              let b = data[i + 2];
-
-              r = r * bMult * cMult + cOffset;
-              g = g * bMult * cMult + cOffset;
-              b = b * bMult * cMult + cOffset;
-
-              if (sepiaAmt > 0) {
-                const sr = r * 0.393 + g * 0.769 + b * 0.189;
-                const sg = r * 0.349 + g * 0.686 + b * 0.168;
-                const sb = r * 0.272 + g * 0.534 + b * 0.131;
-                r = r + (sr - r) * sepiaAmt;
-                g = g + (sg - g) * sepiaAmt;
-                b = b + (sb - b) * sepiaAmt;
+              if (
+                fBright === 100 && fContrast === 100 && fSaturate === 100 &&
+                fHue === 0 && fGray === 0 && fSepia === 0 && fInvert === 0
+              ) {
+                return;
               }
 
-              if (sMult !== 1) {
-                const l = r * lumR + g * lumG + b * lumB;
-                r = l + (r - l) * sMult;
-                g = l + (g - l) * sMult;
-                b = l + (b - l) * sMult;
+              let imgData;
+              try {
+                imgData = targetCtx.getImageData(0, 0, 640, 640);
+              } catch (e) {
+                return;
               }
 
-              if (fHue !== 0) {
-                const nr = r * h00 + g * h01 + b * h02;
-                const ng = r * h10 + g * h11 + b * h12;
-                const nb = r * h20 + g * h21 + b * h22;
-                r = nr; g = ng; b = nb;
+              const data = imgData.data;
+              const bMult = fBright / 100;
+              const cFactor = fContrast / 100;
+              const sMult = fSaturate / 100;
+              const grayAmt = Math.min(Math.max(fGray / 100, 0), 1);
+              const sepiaAmt = Math.min(Math.max(fSepia / 100, 0), 1);
+              const invertAmt = Math.min(Math.max(fInvert / 100, 0), 1);
+
+              const lumR = 0.2126, lumG = 0.7152, lumB = 0.0722;
+              const rad = (fHue * Math.PI) / 180;
+              const cosH = Math.cos(rad);
+              const sinH = Math.sin(rad);
+
+              const h00 = lumR + cosH * (1 - lumR) + sinH * (-lumR);
+              const h01 = lumG + cosH * (-lumG) + sinH * (-lumG);
+              const h02 = lumB + cosH * (-lumB) + sinH * (1 - lumB);
+
+              const h10 = lumR + cosH * (-lumR) + sinH * 0.143;
+              const h11 = lumG + cosH * (1 - lumG) + sinH * 0.140;
+              const h12 = lumB + cosH * (-lumB) + sinH * (-0.283);
+
+              const h20 = lumR + cosH * (-lumR) + sinH * (-(1 - lumR));
+              const h21 = lumG + cosH * (-lumG) + sinH * lumG;
+              const h22 = lumB + cosH * (1 - lumB) + sinH * lumB;
+
+              for (let i = 0; i < data.length; i += 4) {
+                let r = data[i];
+                let g = data[i + 1];
+                let b = data[i + 2];
+
+                if (bMult !== 1) {
+                  r *= bMult; g *= bMult; b *= bMult;
+                }
+
+                if (cFactor !== 1) {
+                  r = (r - 128) * cFactor + 128;
+                  g = (g - 128) * cFactor + 128;
+                  b = (b - 128) * cFactor + 128;
+                }
+
+                if (sMult !== 1) {
+                  const l = r * lumR + g * lumG + b * lumB;
+                  r = l + (r - l) * sMult;
+                  g = l + (g - l) * sMult;
+                  b = l + (b - l) * sMult;
+                }
+
+                if (fHue !== 0) {
+                  const nr = r * h00 + g * h01 + b * h02;
+                  const ng = r * h10 + g * h11 + b * h12;
+                  const nb = r * h20 + g * h21 + b * h22;
+                  r = nr; g = ng; b = nb;
+                }
+
+                if (sepiaAmt > 0) {
+                  const sr = r * 0.393 + g * 0.769 + b * 0.189;
+                  const sg = r * 0.349 + g * 0.686 + b * 0.168;
+                  const sb = r * 0.272 + g * 0.534 + b * 0.131;
+                  r = r + (sr - r) * sepiaAmt;
+                  g = g + (sg - g) * sepiaAmt;
+                  b = b + (sb - b) * sepiaAmt;
+                }
+
+                if (grayAmt > 0) {
+                  const l = r * lumR + g * lumG + b * lumB;
+                  r = r + (l - r) * grayAmt;
+                  g = g + (l - g) * grayAmt;
+                  b = b + (l - b) * grayAmt;
+                }
+
+                if (invertAmt > 0) {
+                  r = r + ((255 - r) - r) * invertAmt;
+                  g = g + ((255 - g) - g) * invertAmt;
+                  b = b + ((255 - b) - b) * invertAmt;
+                }
+
+                data[i] = r < 0 ? 0 : (r > 255 ? 255 : r);
+                data[i + 1] = g < 0 ? 0 : (g > 255 ? 255 : g);
+                data[i + 2] = b < 0 ? 0 : (b > 255 ? 255 : b);
               }
 
-              if (grayAmt > 0) {
-                const l = r * lumR + g * lumG + b * lumB;
-                r = r + (l - r) * grayAmt;
-                g = g + (l - g) * grayAmt;
-                b = b + (l - b) * grayAmt;
+              targetCtx.putImageData(imgData, 0, 0);
+            };
+
+            let lastBgFrameTime = 0;
+            const BG_FPS_INTERVAL = 1000 / 15; // Travado em 15 FPS ultra-leve para vídeos/GIFs animados
+
+            const renderBgFrame = (now = 0) => {
+              if (!document.body.contains(canvas)) return;
+              if (!isPageVisible) {
+                bgCanvasAnimFrame = requestAnimationFrame(renderBgFrame);
+                return;
               }
 
-              if (invertAmt > 0) {
-                r = r + ((255 - r) - r) * invertAmt;
-                g = g + ((255 - g) - g) * invertAmt;
-                b = b + ((255 - b) - b) * invertAmt;
-              }
+              const curBg = project.background || {};
+              const filterSig = `${curBg.brightness}_${curBg.contrast}_${curBg.saturate}_${curBg.hueRotate}_${curBg.grayscale}_${curBg.sepia}_${curBg.invert}_${curBg.blur}_${curBg.opacity}_${curBg.scale}_${curBg.posX}_${curBg.posY}_${curBg.rotation}_${curBg.fitMode}`;
+              const needsRedraw = bgFilterDirty || filterSig !== lastCachedBgFilterSig || isVideo || isAnimatedGif;
 
-              data[i] = r < 0 ? 0 : (r > 255 ? 255 : r);
-              data[i + 1] = g < 0 ? 0 : (g > 255 ? 255 : g);
-              data[i + 2] = b < 0 ? 0 : (b > 255 ? 255 : b);
-            }
+              if (needsRedraw && (now - lastBgFrameTime >= BG_FPS_INTERVAL || bgFilterDirty || filterSig !== lastCachedBgFilterSig)) {
+                const ready = isVideo ? (srcEl.readyState >= 2) : (srcEl.complete && srcEl.naturalWidth > 0);
+                if (ready && ctx && offCtx) {
+                  lastBgFrameTime = now;
+                  bgFilterDirty = false;
+                  lastCachedBgFilterSig = filterSig;
 
-            targetCtx.putImageData(imgData, 0, 0);
-          };
+                  const sw = isVideo ? srcEl.videoWidth : srcEl.naturalWidth;
+                  const sh = isVideo ? srcEl.videoHeight : srcEl.naturalHeight;
 
-          let lastBgFrameTime = 0;
-          const BG_FPS_INTERVAL = 1000 / 15; // Travado em 15 FPS ultra-leve para vídeos/GIFs animados
+                  if (sw > 0 && sh > 0) {
+                    const fBlur = Number(curBg.blur) || 0;
+                    offCtx.save();
+                    offCtx.clearRect(0, 0, 640, 640);
+                    offCtx.filter = (fBlur > 0 && 'filter' in offCtx) ? `blur(${fBlur}px)` : 'none';
 
-          const renderBgFrame = (now = 0) => {
-            if (!document.body.contains(canvas)) return;
-            if (!isPageVisible) {
-              bgCanvasAnimFrame = requestAnimationFrame(renderBgFrame);
-              return;
-            }
+                    const fitMode = curBg.fitMode || 'cover';
+                    let dw = 640, dh = 640;
+                    if (fitMode === 'cover') {
+                      const r = Math.max(640 / sw, 640 / sh);
+                      dw = sw * r; dh = sh * r;
+                    } else if (fitMode === 'contain') {
+                      const r = Math.min(640 / sw, 640 / sh);
+                      dw = sw * r; dh = sh * r;
+                    } else if (fitMode === 'none') {
+                      dw = sw; dh = sh;
+                    }
 
-            const curBg = project.background || {};
-            const filterSig = `${curBg.brightness}_${curBg.contrast}_${curBg.saturate}_${curBg.hueRotate}_${curBg.grayscale}_${curBg.sepia}_${curBg.invert}_${curBg.blur}_${curBg.opacity}_${curBg.scale}_${curBg.posX}_${curBg.posY}_${curBg.rotation}_${curBg.fitMode}`;
-            const needsRedraw = bgFilterDirty || filterSig !== lastCachedBgFilterSig || isVideo || isAnimatedGif;
+                    const sc = (curBg.scale || 100) / 100;
+                    const px = Number(curBg.posX) || 0;
+                    const py = Number(curBg.posY) || 0;
+                    const rot = ((Number(curBg.rotation) || 0) * Math.PI) / 180;
 
-            if (needsRedraw && (now - lastBgFrameTime >= BG_FPS_INTERVAL || bgFilterDirty || filterSig !== lastCachedBgFilterSig)) {
-              const ready = isVideo ? (srcEl.readyState >= 2) : (srcEl.complete && srcEl.naturalWidth > 0);
-              if (ready && ctx && offCtx) {
-                lastBgFrameTime = now;
-                bgFilterDirty = false;
-                lastCachedBgFilterSig = filterSig;
+                    offCtx.translate(320 + px, 320 + py);
+                    if (rot !== 0) offCtx.rotate(rot);
+                    offCtx.scale(sc, sc);
 
-                const sw = isVideo ? srcEl.videoWidth : srcEl.naturalWidth;
-                const sh = isVideo ? srcEl.videoHeight : srcEl.naturalHeight;
+                    try {
+                      offCtx.drawImage(srcEl, -dw / 2, -dh / 2, dw, dh);
+                    } catch (drawErr) {}
+                    offCtx.restore();
 
-                if (sw > 0 && sh > 0) {
-                  const fBlur = Number(curBg.blur) || 0;
-                  offCtx.save();
-                  offCtx.clearRect(0, 0, 640, 640);
-                  offCtx.filter = (fBlur > 0 && 'filter' in offCtx) ? `blur(${fBlur}px)` : 'none';
+                    applyPixelFilters(offCtx, curBg);
 
-                  const fitMode = curBg.fitMode || 'cover';
-                  let dw = 640, dh = 640;
-                  if (fitMode === 'cover') {
-                    const r = Math.max(640 / sw, 640 / sh);
-                    dw = sw * r; dh = sh * r;
-                  } else if (fitMode === 'contain') {
-                    const r = Math.min(640 / sw, 640 / sh);
-                    dw = sw * r; dh = sh * r;
-                  } else if (fitMode === 'none') {
-                    dw = sw; dh = sh;
+                    ctx.clearRect(0, 0, 640, 640);
+                    ctx.globalAlpha = (curBg.opacity ?? 50) / 100;
+                    ctx.drawImage(offCanvas, 0, 0);
+                    ctx.globalAlpha = 1;
                   }
-
-                  const sc = (curBg.scale || 100) / 100;
-                  const px = Number(curBg.posX) || 0;
-                  const py = Number(curBg.posY) || 0;
-                  const rot = ((Number(curBg.rotation) || 0) * Math.PI) / 180;
-
-                  offCtx.translate(320 + px, 320 + py);
-                  if (rot !== 0) offCtx.rotate(rot);
-                  offCtx.scale(sc, sc);
-
-                  try {
-                    offCtx.drawImage(srcEl, -dw / 2, -dh / 2, dw, dh);
-                  } catch (drawErr) {}
-                  offCtx.restore();
-
-                  applyCpuPixelFilters(offCtx, curBg);
-
-                  ctx.save();
-                  ctx.clearRect(0, 0, 640, 640);
-                  ctx.globalAlpha = (curBg.opacity ?? 50) / 100;
-                  ctx.drawImage(offCanvas, 0, 0);
-                  ctx.restore();
                 }
               }
-            }
 
-            // Se for imagem estática, não precisa ficar rodando loop contínuo após o primeiro desenho!
-            if (isVideo || isAnimatedGif || !srcEl.complete || srcEl.naturalWidth === 0) {
-              bgCanvasAnimFrame = requestAnimationFrame(renderBgFrame);
-            } else {
-              bgCanvasAnimFrame = null;
-            }
-          };
+              if (isVideo || isAnimatedGif || !srcEl.complete) {
+                bgCanvasAnimFrame = requestAnimationFrame(renderBgFrame);
+              }
+            };
 
-          forceRedrawBgFrameFn = () => {
-            bgFilterDirty = true;
-            if (!bgCanvasAnimFrame) {
-              bgCanvasAnimFrame = requestAnimationFrame(renderBgFrame);
-            }
-          };
+            forceRedrawBgFrameFn = () => {
+              bgFilterDirty = true;
+              renderBgFrame(performance.now());
+            };
 
-          srcEl.onload = () => {
-            bgFilterDirty = true;
-            renderBgFrame(performance.now());
-          };
-          bgCanvasAnimFrame = requestAnimationFrame(renderBgFrame);
+            srcEl.onload = () => {
+              bgFilterDirty = true;
+              renderBgFrame(performance.now());
+            };
+            bgCanvasAnimFrame = requestAnimationFrame(renderBgFrame);
+          }
         }
       } else {
         // Apenas marca o cache de filtros como sujo para redesenhar imediatamente sem recriar o canvas
         bgFilterDirty = true;
         if (forceRedrawBgFrameFn) {
           forceRedrawBgFrameFn();
-        } else if (!bgCanvasAnimFrame && mediaSrc) {
+        } else if (!bgCanvasAnimFrame && mediaSrc && !isAnimatedGif) {
           layer.dataset.bgSig = '';
           return applyStageBackground(true);
+        }
+      }
+
+      // Se for GIF animado, aplica encaixe, zoom, posição, rotação, opacidade e filtros diretamente via CSS nativo
+      if (isAnimatedGif && !isVideo) {
+        const gifEl = layer.querySelector('img');
+        if (gifEl) {
+          const fitMode = bg.fitMode || 'cover';
+          const sc = (bg.scale || 100) / 100;
+          const px = Number(bg.posX) || 0;
+          const py = Number(bg.posY) || 0;
+          const rot = Number(bg.rotation) || 0;
+          const fBright = bg.brightness !== undefined ? Number(bg.brightness) : 100;
+          const fContrast = bg.contrast !== undefined ? Number(bg.contrast) : 100;
+          const fSaturate = bg.saturate !== undefined ? Number(bg.saturate) : 100;
+          const fHue = Number(bg.hueRotate) || 0;
+          const fGray = Number(bg.grayscale) || 0;
+          const fSepia = Number(bg.sepia) || 0;
+          const fInvert = Number(bg.invert) || 0;
+          const fBlur = Number(bg.blur) || 0;
+
+          gifEl.style.objectFit = fitMode;
+          gifEl.style.opacity = (bg.opacity ?? 50) / 100;
+          gifEl.style.transform = `translate(${px}px, ${py}px) rotate(${rot}deg) scale(${sc})`;
+          gifEl.style.filter = `brightness(${fBright}%) contrast(${fContrast}%) saturate(${fSaturate}%) hue-rotate(${fHue}deg) grayscale(${fGray}%) sepia(${fSepia}%) invert(${fInvert}%) blur(${fBlur}px)`;
         }
       }
 
@@ -4626,6 +4770,78 @@
     /*************************************************************************
      * 11. CONTROLES DE ABAS, GUIAS, PRESETS E ATALHOS DE TECLADO
      *************************************************************************/
+    const stickerBlobCache = {};
+    let currentPresetFilter = 'all';
+
+    function setStudioTheme(themeName) {
+      const theme = themeName || 'oled_black';
+      document.body.setAttribute('data-studio-theme', theme);
+      try {
+        localStorage.setItem('kraken_studio_ui_theme', theme);
+      } catch (e) {}
+    }
+
+    function filterPresetsGallery(filter) {
+      currentPresetFilter = filter || 'all';
+      ['all', 'animated', 'static'].forEach(f => {
+        const btn = document.getElementById(`flt-btn-${f}`);
+        if (btn) btn.classList.toggle('active', f === currentPresetFilter);
+      });
+      renderPresetsGalleryList();
+    }
+
+    function renderPresetsGalleryList() {
+      const container = document.getElementById('presets-gallery-container');
+      if (!container) return;
+      const searchInp = document.getElementById('preset-search-input');
+      const query = (searchInp ? searchInp.value : '').trim().toLowerCase();
+
+      const entries = Object.entries(ARTISANAL_PRESETS).filter(([key, p]) => {
+        if (currentPresetFilter !== 'all' && p.category !== currentPresetFilter) return false;
+        if (query && !(`${p.name} ${p.desc || ''} ${p.badge || ''} ${key}`.toLowerCase().includes(query))) return false;
+        return true;
+      });
+
+      container.innerHTML = entries.map(([key, p]) => `
+        <button onclick="applyArtisanalPreset('${key}')" class="w-full text-left p-3 rounded-xl bg-[#141417] hover:bg-[#1c1c22] border border-white/10 transition space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-[11px] text-white">${p.name}</span>
+            <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 font-bold">${p.badge || p.category.toUpperCase()}</span>
+          </div>
+          <p class="text-[10px] text-slate-400 leading-snug">${p.desc || ''}</p>
+        </button>
+      `).join('');
+    }
+
+    async function saveMediaAsset(key, dataUrl, mimeType) {
+      stickerBlobCache[key] = { dataUrl, mimeType };
+      try {
+        localStorage.setItem(`kraken_media_${key}`, JSON.stringify({ dataUrl, mimeType }));
+      } catch (e) {}
+    }
+
+    async function getMediaAsset(key) {
+      if (stickerBlobCache[key]) return stickerBlobCache[key];
+      try {
+        const raw = localStorage.getItem(`kraken_media_${key}`);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          stickerBlobCache[key] = parsed;
+          return parsed;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    async function preloadStickerAssets() {
+      if (!project || !Array.isArray(project.widgets)) return;
+      for (const w of project.widgets) {
+        if (w.type === 'sticker' && w.assetKey && !stickerBlobCache[w.assetKey]) {
+          await getMediaAsset(w.assetKey);
+        }
+      }
+    }
+
     function switchMainTab(tabName) {
       ['presets', 'widgets', 'layers', 'background', 'connect'].forEach(t => {
         const btn = document.getElementById(`tab-btn-${t}`);
