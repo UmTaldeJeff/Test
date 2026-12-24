@@ -1677,12 +1677,14 @@
         if (ev.data && ev.data.type === 'SYNC_PROJECT') {
           project = ev.data.payload;
           lastTelemetryRenderSig = '';
+          delete stickerBlobCache['stage_bg_media'];
           await preloadStickerAssets();
           syncGlobalScaleControlsUI();
           applyStageBackground(true);
           renderStageWidgets();
         } else if (ev.data && ev.data.type === 'SYNC_MEDIA') {
           lastTelemetryRenderSig = '';
+          delete stickerBlobCache['stage_bg_media'];
           await preloadStickerAssets();
           applyStageBackground(true);
           renderStageWidgets();
@@ -1695,12 +1697,16 @@
 
     // Sincronização automática via localStorage entre abas/janelas no mesmo navegador/host
     window.addEventListener('storage', async (ev) => {
-      if (ev.key === 'kraken_os_project_v5' && ev.newValue) {
+      if (ev.key === 'kraken_media_stage_bg_media') {
+        delete stickerBlobCache['stage_bg_media'];
+        await applyStageBackground(true);
+      } else if (ev.key === 'kraken_os_project_v5' && ev.newValue) {
         try {
           const parsed = JSON.parse(ev.newValue);
           if (parsed && Array.isArray(parsed.widgets)) {
             project = parsed;
             lastTelemetryRenderSig = '';
+            delete stickerBlobCache['stage_bg_media'];
             await preloadStickerAssets();
             syncGlobalScaleControlsUI();
             applyStageBackground(true);
@@ -1713,19 +1719,25 @@
     // No modo hardware (?kraken=1), recarrega também se o usuário atualizar o localStorage em outro processo no mesmo host
     if (IS_KRAKEN_HARDWARE_MODE && !HAS_EMBEDDED_OR_HASH_CONFIG) {
       let lastSavedProjectJson = localStorage.getItem('kraken_os_project_v5') || '';
+      let lastSavedBgMedia = localStorage.getItem('kraken_media_stage_bg_media') || '';
       setInterval(async () => {
         try {
           const current = localStorage.getItem('kraken_os_project_v5') || '';
-          if (current && current !== lastSavedProjectJson) {
+          const currentBg = localStorage.getItem('kraken_media_stage_bg_media') || '';
+          if ((current && current !== lastSavedProjectJson) || (currentBg && currentBg !== lastSavedBgMedia)) {
             lastSavedProjectJson = current;
-            const parsed = JSON.parse(current);
-            if (parsed && Array.isArray(parsed.widgets)) {
-              project = parsed;
-              lastTelemetryRenderSig = '';
-              await preloadStickerAssets();
-              applyStageBackground(true);
-              renderStageWidgets();
+            lastSavedBgMedia = currentBg;
+            if (current) {
+              const parsed = JSON.parse(current);
+              if (parsed && Array.isArray(parsed.widgets)) {
+                project = parsed;
+              }
             }
+            lastTelemetryRenderSig = '';
+            delete stickerBlobCache['stage_bg_media'];
+            await preloadStickerAssets();
+            await applyStageBackground(true);
+            renderStageWidgets();
           }
         } catch (e) {}
       }, 1000);
@@ -4365,7 +4377,7 @@
         isVideo = /\.(mp4|webm)(\?.*)?$/i.test(mediaSrc);
         isAnimatedGif = /\.gif/i.test(mediaSrc) || mediaSrc.startsWith('data:image/gif');
       } else if (bg.mediaType === 'indexeddb') {
-        const stored = await getMediaAsset('stage_bg_media');
+        const stored = await getMediaAsset('stage_bg_media', forceRecompute);
         if (stored && stored.dataUrl) {
           mediaSrc = stored.dataUrl;
           isVideo = (stored.mimeType || '').startsWith('video/');
@@ -4825,8 +4837,8 @@
       } catch (e) {}
     }
 
-    async function getMediaAsset(key) {
-      if (stickerBlobCache[key]) return stickerBlobCache[key];
+    async function getMediaAsset(key, forceRefresh = false) {
+      if (!forceRefresh && stickerBlobCache[key]) return stickerBlobCache[key];
       try {
         const raw = localStorage.getItem(`kraken_media_${key}`);
         if (raw) {
