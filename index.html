@@ -4373,7 +4373,7 @@
         }
       }
 
-      const bgSig = `${bg.mediaType}_${mediaSrc.length}_${mediaSrc.slice(0, 48)}`;
+      const bgSig = `${bg.mediaType}_${bg.mediaVersion || 0}_${mediaSrc.length}_${mediaSrc.slice(-32)}`;
       if (layer.dataset.bgSig !== bgSig) {
         layer.dataset.bgSig = bgSig;
         bgFilterDirty = true;
@@ -4730,7 +4730,8 @@
       if (!inp || !inp.value.trim()) return;
       project.background.mediaType = 'url';
       project.background.mediaUrl = inp.value.trim();
-      applyStageBackground();
+      project.background.mediaVersion = Date.now();
+      applyStageBackground(true);
       recordHistory('Definir GIF URL');
       showToast('GIF DE FUNDO APLICADO');
     }
@@ -4738,7 +4739,8 @@
     function applyCuratedGif(url) {
       project.background.mediaType = 'url';
       project.background.mediaUrl = url;
-      applyStageBackground();
+      project.background.mediaVersion = Date.now();
+      applyStageBackground(true);
       recordHistory('Aplicar GIF da Galeria');
       showToast('BACKGROUND APLICADO');
     }
@@ -4751,18 +4753,21 @@
         await saveMediaAsset('stage_bg_media', e.target.result, file.type);
         project.background.mediaType = 'indexeddb';
         project.background.mediaUrl = '';
-        await applyStageBackground();
+        project.background.mediaVersion = Date.now();
+        await applyStageBackground(true);
         recordHistory('Upload GIF Local');
         if (broadcastBus) broadcastBus.postMessage({ type: 'SYNC_MEDIA' });
         showToast('FUNDO SALVO NO NAVEGADOR');
       };
       reader.readAsDataURL(file);
+      evt.target.value = '';
     }
 
     function clearBackgroundMedia() {
       project.background.mediaType = 'none';
       project.background.mediaUrl = '';
-      applyStageBackground();
+      project.background.mediaVersion = Date.now();
+      applyStageBackground(true);
       recordHistory('Remover fundo');
       showToast('FUNDO PRETO OLED PURO ATIVADO');
     }
@@ -4911,6 +4916,7 @@
       // Garante que todos os filtros (Matiz, Saturação, Contraste, Brilho, etc.) sejam gravados no HTML exportado
       exportProj.background = {
         ...project.background,
+        mediaVersion: Date.now(),
         brightness: project.background?.brightness ?? 100,
         contrast: project.background?.contrast ?? 100,
         saturate: project.background?.saturate ?? 100,
